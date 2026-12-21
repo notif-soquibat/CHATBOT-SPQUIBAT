@@ -1,0 +1,38 @@
+C:\WebDev\Chatbot_Delivery\backend 
++--- .env 
++--- chatDB.db 
++--- package-lock.json 
++--- package.json 
++--- project_structure.txt 
++--- structure_scan.bat 
++--- scripts 
+    +--- calculator.py 
+    +--- columns_filter.json 
+    +--- db_relations.json 
+    +--- db_samples.json 
+    +--- db_samples_promt.txt 
+    +--- db_schema.json 
++--- src 
+    +--- server.js 
+    +--- controllers 
+        +--- authController.js 
+        +--- chatController.js 
+    +--- middlewares 
+        +--- authMiddleware.js 
+    +--- routes 
+        +--- authRoutes.js 
+        +--- chatRoutes.js 
+    +--- schema 
+        +--- columns_filter.json 
+        +--- db_relations.json 
+        +--- db_samples.json 
+        +--- db_samples_prompt.txt 
+        +--- db_schema.json 
+    +--- services 
+        +--- constants.js 
+        +--- dbService.js 
+        +--- ldapService.js 
+        +--- llmService.js 
+        +--- promptService.js 
+        +--- pythonService.js 
+        +--- sqliteService.js 

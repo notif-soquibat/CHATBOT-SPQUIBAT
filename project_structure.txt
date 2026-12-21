@@ -1,0 +1,61 @@
+C:\WebDev\Chatbot_Delivery 
++--- project_structure.txt 
++--- structure_scan.bat 
++--- backend 
+    +--- .env 
+    +--- package-lock.json 
+    +--- package.json 
+    +--- scripts 
+    +--- src 
+        +--- controllers 
+        +--- routes 
+        +--- schema 
+        +--- services 
+    +--- ventes 
+        +--- ARTICLES-SITES (1).sql 
+        +--- ARTICLES.SQL 
+        +--- CLEINTS.SQL 
+        +--- COMMANDES.sql 
+        +--- DEVIS.sql 
+        +--- FACTURATIONS.sql 
+        +--- LIVRAISONS.sql 
+        +--- SALESERP (1).SQL 
++--- frontend 
+    +--- .gitignore 
+    +--- eslint.config.js 
+    +--- index.html 
+    +--- package-lock.json 
+    +--- package.json 
+    +--- postcss.config.js 
+    +--- README.md 
+    +--- tailwind.config.js 
+    +--- vite.config.js 
+    +--- public 
+        +--- favicon.svg 
+        +--- icons.svg 
+        +--- soquibat-logo.png.jpg 
+    +--- src 
+        +--- App.css 
+        +--- App.jsx 
+        +--- index.css 
+        +--- main.jsx 
+        +--- assets 
+            +--- hero.png 
+            +--- react.svg 
+            +--- vite.svg 
+        +--- components 
+            +--- chat 
+                +--- ChatHeader.jsx 
+                +--- ChatInput.jsx 
+                +--- MessageItem.jsx 
+                +--- QuickSuggestions.jsx 
+                +--- TypingIndicator.jsx 
+            +--- visualizers 
+                +--- KpiCard.jsx 
+                +--- TopClientsTable.jsx 
+        +--- hooks 
+            +--- useChat.js 
+        +--- services 
+            +--- chatService.js 
+            +--- mockSageData.js 
+            +--- ventes.sql 

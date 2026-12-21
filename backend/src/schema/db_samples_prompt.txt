@@ -1,0 +1,56 @@
+=== REFERENCE QUERY (STUDY THIS — it shows the correct join pattern on Sage X3 tables) ===
+
+-- Exemple de requête de référence pour Chiffre d'Affaires net par client avec marge
+SELECT 
+    M.BPR_0 AS [CODE_CLIENT],
+    M.BPRNAM_0 AS [NOM_CLIENT],
+    SUM(M.SNS_0 * M.AMTNOTL_0) AS [CA_NET_HT_TND],
+    SUM(D.QTY_0 * (D.NETPRINOT_0 - D.CPRPRI_0) * M.SNS_0) AS [MARGE_NETTE_TND]
+FROM SOQPROD.SINVOICE M
+INNER JOIN SOQPROD.SINVOICED D ON M.NUM_0 = D.NUM_0
+WHERE M.STA_0 = 3
+  AND M.ACCDAT_0 BETWEEN '2024-01-01' AND '2024-12-31'
+GROUP BY M.BPR_0, M.BPRNAM_0
+ORDER BY [CA_NET_HT_TND] DESC;
+
+=== KEY MAPPINGS (SAGE X3 PHYSICAL TABLES) ===
+
+1. CHIFFRE D'AFFAIRES (CA) OFFICIEL :
+   - Table : SOQPROD.SINVOICE M
+   - Formule : SUM(M.SNS_0 * M.AMTNOTL_0)
+   - Condition obligatoire : WHERE M.STA_0 = 3 (Validée)
+   - Explication : M.SNS_0 vaut 1 pour une facture et -1 pour un avoir. M.SNS_0 * M.AMTNOTL_0 déduit automatiquement les avoirs !
+
+2. MARGE COMMERCIALE FACTURÉE :
+   - Formule : SUM(D.QTY_0 * (D.NETPRINOT_0 - D.CPRPRI_0) * M.SNS_0)
+   - Tables : SOQPROD.SINVOICE M INNER JOIN SOQPROD.SINVOICED D ON M.NUM_0 = D.NUM_0
+   - Condition : M.STA_0 = 3
+
+3. COMMANDES EN COURS (NON LIVRÉES) :
+   - Table : SOQPROD.SORDER M
+   - Conditions : M.ORDSTA_0 = 1 (Non soldée) AND M.DLVSTA_0 = 1 (Non livrée)
+   - Montant : SUM(M.ORDNOTL_0)
+
+4. LIVRAISONS EN ATTENTE DE FACTURATION :
+   - Table : SOQPROD.SDELIVERY M
+   - Conditions : M.INVFLG_0 = 1 (Non facturée) OR M.SIHNUM_0 IS NULL OR M.SIHNUM_0 = ''
+   - Montant : SUM(M.DLVNOTL_0)
+
+5. DATE ET PÉRIODE :
+   - Factures : M.ACCDAT_0 (Date comptable)
+   - Commandes : M.ORDDAT_0 (Date commande)
+   - Livraisons : M.DLVDAT_0 (Date livraison)
+
+6. DEVISE :
+   - Toutes les colonnes se terminant par 'L_0' (AMTNOTL_0, ORDNOTL_0, DLVNOTL_0) sont déjà exprimées en Dinars Tunisiens (TND).
+
+=== KNOWN VALUES (from real Sage X3 data) ===
+
+STA_0 (SINVOICE): 1=Non validée, 2=Inutilisée, 3=Validée (TOUJOURS filtrer STA_0 = 3)
+SNS_0 (SINVOICE): 1=Facture (+), -1=Avoir (-)
+ORDSTA_0 (SORDER): 1=Non soldée (en cours), 2=Soldée
+DLVSTA_0 (SORDER): 1=Non livrée, 2=Partiellement, 3=Totalement livrée
+INVSTA_0 (SORDER): 1=Non facturée, 2=Partiellement, 3=Totalement facturée
+INVFLG_0 (SDELIVERY): 1=Non facturée, 2=Facturée
+BPCSTA_0 (BPCUSTOMER): 1=Inactif/Bloqué, 2=Actif
+ITMSTA_0 (ITMMASTER): 1=Actif, 2=Élaboration, 3=En rupture, 4=Non renouvelé, 5=Périmé
